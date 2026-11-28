@@ -1,0 +1,25 @@
+{
+  "framework": null,
+  "installCommand": "curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none && \"$HOME/.cargo/bin/cargo\" install wasm-bindgen-cli --version 0.2.130 --locked",
+  "buildCommand": "export PATH=\"$HOME/.cargo/bin:$PATH\"; cargo xtask web --release && for d in assets/content assets/platform-content/pc assets/inexperience tests/places; do [ ! -d \"$d\" ] || cp -a --parents \"$d\" dist/web || exit 1; done",
+  "outputDirectory": "dist/web",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}

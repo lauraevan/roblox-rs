@@ -500,6 +500,8 @@ impl Player {
             rec.push(pixels);
         }
         gpu.renderer.queue.present(frame);
+        #[cfg(target_arch = "wasm32")]
+        web::report_rendered();
     }
 
     #[cfg(not(target_arch = "wasm32"))]
@@ -657,7 +659,11 @@ impl App for Player {
         let task = async move {
             match create_gpu(window, assets).await {
                 Ok(gpu) => *slot.lock() = Some(gpu),
-                Err(e) => tracing::error!("{e}"),
+                Err(e) => {
+                    tracing::error!("{e}");
+                    #[cfg(target_arch = "wasm32")]
+                    web::report_error(&e);
+                }
             }
         };
         #[cfg(target_arch = "wasm32")]
@@ -1066,6 +1072,27 @@ mod web {
         Some((width, height))
     }
 
+    pub fn report_error(message: &str) {
+        if let Some(root) = web_sys::window()
+            .and_then(|w| w.document())
+            .and_then(|d| d.document_element())
+        {
+            let _ = root.set_attribute("data-engine-error", message);
+        }
+    }
+
+    pub fn report_rendered() {
+        static FIRST_FRAME: std::sync::Once = std::sync::Once::new();
+        FIRST_FRAME.call_once(|| {
+            if let Some(root) = web_sys::window()
+                .and_then(|w| w.document())
+                .and_then(|d| d.document_element())
+            {
+                let _ = root.set_attribute("data-rendered", "true");
+            }
+        });
+    }
+
     pub fn report_frames(frames: u32) {
         if let Some(root) = web_sys::window()
             .and_then(|w| w.document())
@@ -1101,15 +1128,22 @@ mod web {
             Ok(data) => {
                 if let Err(e) = dm.load_place(&data) {
                     tracing::error!("{place}: {e}");
+                    report_error(&format!("Could not load place {place}: {e}"));
+                    return;
                 }
             }
-            Err(e) => tracing::error!("{place}: {e}"),
+            Err(e) => {
+                tracing::error!("{place}: {e}");
+                report_error(&format!("Could not fetch place {place}: {e}"));
+                return;
+            }
         }
         dm.ensure_terrain();
         let runtime = match make_runtime(dm, &assets, ui_2026) {
             Ok(r) => r,
             Err(e) => {
                 tracing::error!("{e}");
+                report_error(&e);
                 return;
             }
         };
@@ -1144,6 +1178,7 @@ mod web {
         };
         if let Err(e) = rbx_platform::run("Roblox", (1280, 720), player) {
             tracing::error!("{e}");
+            report_error(&e.to_string());
         }
     }
 }

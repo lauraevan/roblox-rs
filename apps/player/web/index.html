@@ -2,35 +2,132 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Roblox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roblox RS</title>
 <style>
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-canvas { display: block; position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; touch-action: none; outline: none; }
-#status { position: fixed; left: 16px; bottom: 16px; color: #ddd; font: 16px/1.4 system-ui, sans-serif; }
+*{box-sizing:border-box}body{margin:0;background:#e8e8e8;color:#242424;font:15px Arial,Helvetica,sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.top{height:54px;background:#0075bd;color:white;display:flex;align-items:center;gap:26px;padding:0 24px;box-shadow:0 1px 3px #0003;position:sticky;top:0;z-index:5}.brand{font:bold 27px Arial;letter-spacing:-1.5px;display:flex;align-items:center;gap:10px}.brand small{font-size:11px;letter-spacing:.5px;border:1px solid #ffffff70;padding:3px 5px;border-radius:3px}.nav{display:flex;gap:22px;align-items:center}.nav a{font-weight:bold;font-size:15px}.top .right{margin-left:auto;font-size:13px}
+.layout{max-width:1260px;margin:auto;display:grid;grid-template-columns:192px minmax(0,1fr);gap:24px;padding:26px 24px 50px}.side{display:flex;flex-direction:column;gap:4px}.profile{background:white;padding:16px 10px;display:flex;gap:10px;align-items:center;border:1px solid #d0d0d0;margin-bottom:13px}.avatar{width:41px;height:41px;background:#e7e7e7;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#777;font-weight:bold;font-size:23px}.profile b{display:block;overflow-wrap:anywhere}.profile small{color:#777}.side a{padding:12px 10px;border-left:3px solid transparent;font-weight:bold;color:#444}.side a.active{background:#fff;border-color:#0075bd}.side .note{font-size:12px;line-height:1.5;color:#727272;padding:12px 10px}
+h1{font-size:28px;margin:0 0 17px}h2{font-size:21px;margin:0}.hero{background:white;border:1px solid #ccc;display:grid;grid-template-columns:1.15fr 1fr;min-height:235px;margin-bottom:28px}.scene{position:relative;overflow:hidden;min-height:200px;background:linear-gradient(#80b8ec 0%,#c1dff6 67%,#6c9d56 68%);display:grid;place-items:center;isolation:isolate}.scene:before{content:"";position:absolute;top:53%;width:118%;height:85%;background:repeating-linear-gradient(90deg,transparent 0 35px,#ffffff19 36px 37px),repeating-linear-gradient(0deg,transparent 0 35px,#ffffff19 36px 37px),#82a66f;transform:perspective(200px) rotateX(46deg);z-index:-1}.block{width:62px;height:62px;background:#ccc;box-shadow:inset -9px -9px 0 #aaa,0 10px 22px #0002;transform:rotate(-8deg);border:1px solid #aaa}.scene .caption{position:absolute;bottom:13px;left:13px;font-size:11px;color:#fff;background:#0007;padding:5px 8px}.heroText{padding:26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}.heroText p{color:#656565;line-height:1.5;margin:0 0 4px}.kicker{color:#777;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:bold}.play{border:1px solid #008923;background:#02a833;color:#fff;font-weight:bold;min-height:42px;padding:9px 20px;border-radius:3px}.play:hover{background:#008e2a}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}.search{border:1px solid #bdbdbd;background:white;padding:10px 12px;border-radius:2px;min-width:190px;max-width:100%;outline:none}.search:focus,input:focus,select:focus{border-color:#0075bd;outline:2px solid #0075bd33}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}.game{background:#fff;border:1px solid #d2d2d2;min-width:0;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:#222}.game:hover{box-shadow:0 2px 7px #0002;border-color:#999}.thumb{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#b2d6f2,#709fd0)}.thumb:before{content:"";width:44px;height:44px;background:#f0f0f0;box-shadow:inset -7px -7px 0 #c0c0c0;transform:rotate(-12deg);border:1px solid #bfbfbf}.game:nth-child(3n+2) .thumb{background:linear-gradient(150deg,#c9d8ad,#739c69)}.game:nth-child(3n) .thumb{background:linear-gradient(150deg,#d8c7a9,#b58e65)}.gameText{padding:11px;min-height:73px}.gameText b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px}.gameText small{color:#777}.more{background:white;border:1px solid #bbb;padding:9px 15px;margin-top:14px;color:#444;border-radius:2px}.settings{margin-top:28px;background:#fff;border:1px solid #ccc;padding:18px}.settings h2{margin-bottom:16px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fields label{display:flex;flex-direction:column;gap:7px;color:#555;font-size:13px;font-weight:bold}.fields input,.fields select{width:100%;min-width:0;background:white;border:1px solid #bcbcbc;border-radius:2px;padding:9px;color:#222;font-weight:normal}.support{font-size:13px;color:#777;line-height:1.5;margin-bottom:0}.footer{margin-top:26px;color:#777;font-size:12px;line-height:1.6}
+.playing{background:#101216;overflow:hidden;height:100dvh;color:#fff}.playing canvas{display:block;position:fixed;inset:0;width:100vw!important;height:100dvh!important;touch-action:none;outline:none;z-index:0}.load{position:fixed;inset:0;display:grid;place-items:center;background:#171a20;z-index:20;padding:20px}.loadBox{width:min(420px,100%);text-align:center}.mark{font-size:36px;font-weight:900;letter-spacing:-2px;margin:0 0 26px}.spinner{width:38px;height:38px;border:3px solid #42474f;border-top-color:#f4f4f4;border-radius:50%;margin:0 auto 22px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#status{font-size:18px;line-height:1.5;overflow-wrap:anywhere;margin:0 0 8px}.detail{font-size:13px;color:#a5aab4;line-height:1.5;overflow-wrap:anywhere;max-height:110px;overflow:auto}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:22px}.actions button,.actions a,.gameHome{padding:10px 14px;color:white;background:#353a42;border:1px solid #565b63;border-radius:4px;font-size:13px}.gameHome{position:fixed;z-index:10;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:#14171cc9;opacity:.8}.gameHome:hover{opacity:1}
+@media(max-width:730px){.top{padding:0 13px;gap:14px;height:49px}.brand{font-size:23px}.nav{gap:13px}.nav a{font-size:13px}.top .right{display:none}.layout{display:block;padding:19px 13px 35px}.side{display:none}h1{font-size:24px}.hero{grid-template-columns:1fr}.heroText{padding:19px}.scene{min-height:160px}.fields{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.search{min-width:0;width:100%}.sectionHead{align-items:stretch}.sectionHead h2{width:100%}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style>
 </head>
 <body>
-<div id="status">Loading</div>
+<div id="home" hidden>
+<header class="top"><a class="brand" href="./">ROBLOX <small>RS</small></a><nav class="nav"><a href="#games">Games</a><a href="#settings">Settings</a></nav><span class="right">Experimental browser player</span></header>
+<div class="layout">
+<aside class="side"><div class="profile"><div class="avatar">P</div><div><b id="profileName">Player1</b><small>Local player</small></div></div><a class="active" href="./">Home</a><a href="#games">Games</a><a href="#settings">Settings</a><div class="note">Independent Rust engine preview. No Roblox account or live Roblox servers are connected.</div></aside>
+<main><h1>Home</h1>
+<section class="hero"><div class="scene"><div class="block"></div><span class="caption">Baseplate · illustration</span></div><div class="heroText"><span class="kicker">Featured place</span><h2>Classic Baseplate</h2><p>Jump into a local world running on the real Rust engine, with WebGPU rendering and Luau scripting.</p><button class="play" id="featured">▶ Play</button></div></section>
+<section id="games"><div class="sectionHead"><h2>Local places</h2><input class="search" type="search" id="search" placeholder="Search places" aria-label="Search local places"></div><div class="games" id="catalog"></div><p class="support" id="catalogStatus">Loading bundled places…</p><button class="more" id="more" hidden>Show more</button></section>
+<section class="settings" id="settings"><h2>Player settings</h2><div class="fields"><label>Display name<input id="name" maxlength="32" value="Player1"></label><label>Engine mode<select id="mode"><option value="auto">Auto (recommended)</option><option value="single">Single-threaded</option><option value="multi">Multithreaded</option></select></label><label>In-game interface<select id="ui"><option value="classic">Classic</option><option value="2026">Modern (experimental)</option></select></label></div><p id="support" class="support"></p></section>
+<div class="footer">Roblox RS · Unofficial experimental engine preview. The place catalog includes bundled development test maps; some may not be playable. Multiplayer and account services are not provided by this launcher.</div></main></div></div>
+<div class="load" id="loading" hidden><div class="loadBox"><div class="mark">ROBLOX RS</div><div class="spinner" id="spinner"></div><p id="status" role="status" aria-live="polite">Loading player…</p><div class="detail" id="detail"></div><div class="actions"><a id="back" href="./">Back to home</a><button id="retry" hidden>Retry</button><button id="safe" hidden>Try single-threaded</button></div></div></div>
+<a class="gameHome" id="gameHome" href="./" hidden>⌂ Home</a>
 <script type="module">
-const status = document.getElementById("status");
-if (!navigator.gpu) {
-  status.textContent = "This browser has no WebGPU support.";
-} else {
-  try {
-    const threaded = self.crossOriginIsolated === true;
-    const mod = await import(threaded ? "./mt/player.js" : "./st/player.js");
-    await mod.default();
-    if (threaded && mod.initThreadPool) {
-      const workers = Math.max(1, Math.min((navigator.hardwareConcurrency || 2) - 1, 8));
-      await mod.initThreadPool(workers);
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const defaultPlace="tests/places/RobloxStudio/content/FirstPlaceBasePlate.rbxl";
+const launching=params.has("place")||params.has("play");
+const root=document.documentElement;
+const storageKey="roblox-rs-launcher-v1";
+const safeRead=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{return{}}};
+let prefs=safeRead();
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}};
+function openPlace(place){
+  prefs={name:$("name").value.trim()||"Player1",mode:$("mode").value,ui:$("ui").value};save();
+  const q=new URLSearchParams({play:"1",place,name:prefs.name,mode:prefs.mode,ui:prefs.ui});
+  location.href="./?"+q;
+}
+function displayName(path){
+  return path.split("/").pop().replace(/\.rbxlx?$/i,"").replace(/[_-]+/g," ").replace(/([a-z0-9])([A-Z])/g,"$1 $2");
+}
+if(!launching){
+  $("home").hidden=false;
+  $("name").value=typeof prefs.name==="string"?prefs.name.slice(0,32):"Player1";
+  if(["auto","single","multi"].includes(prefs.mode))$("mode").value=prefs.mode;
+  if(["classic","2026"].includes(prefs.ui))$("ui").value=prefs.ui;
+  function updatePrefs(){prefs={name:$("name").value.trim()||"Player1",mode:$("mode").value,ui:$("ui").value};$("profileName").textContent=prefs.name;save()}
+  for(const id of ["name","mode","ui"])$(id).addEventListener("change",updatePrefs);
+  updatePrefs();
+  $("featured").onclick=()=>openPlace(defaultPlace);
+  $("support").textContent=navigator.gpu?(crossOriginIsolated?"WebGPU and cross-origin isolation detected.":"WebGPU detected; single-threaded mode will be used."):"WebGPU is not available in this browser. Try a current WebGPU-capable browser.";
+  let places=[defaultPlace],limit=12;
+  function draw(){
+    const q=$("search").value.trim().toLowerCase();
+    const filtered=places.filter(p=>displayName(p).toLowerCase().includes(q)||p.toLowerCase().includes(q));
+    $("catalog").replaceChildren();
+    for(const p of filtered.slice(0,limit)){
+      const card=document.createElement("button");card.className="game";card.title=p;
+      const thumb=document.createElement("div");thumb.className="thumb";
+      const info=document.createElement("div");info.className="gameText";
+      const title=document.createElement("b");title.textContent=p===defaultPlace?"Classic Baseplate":displayName(p);
+      const sub=document.createElement("small");sub.textContent=p===defaultPlace?"Local world":"Bundled test place";
+      info.append(title,sub);card.append(thumb,info);card.onclick=()=>openPlace(p);$("catalog").append(card);
     }
-    mod.run();
-    document.documentElement.dataset.threads = String(mod.threaded());
-    status.remove();
-  } catch (e) {
-    status.textContent = "Failed to start: " + e;
-    console.error(e, e && e.stack);
+    $("more").hidden=filtered.length<=limit;
+    $("catalogStatus").textContent=filtered.length?Math.min(limit,filtered.length)+" of "+filtered.length+" places":"No matching places.";
+  }
+  $("search").oninput=()=>{limit=12;draw()};$("more").onclick=()=>{limit+=24;draw()};draw();
+  fetch("./content-index.txt").then(r=>{if(!r.ok)throw new Error("Catalog unavailable");return r.text()}).then(t=>{
+    const all=t.split(/\r?\n/).map(p=>p.trim()).filter(p=>p.startsWith("tests/places/")&&/\.rbxlx?$/i.test(p)&&!p.split("/").includes(".."));
+    places=[...new Set([defaultPlace,...all.sort((a,b)=>displayName(a).localeCompare(displayName(b)))])];draw()
+  }).catch(()=>{$("catalogStatus").textContent="The full catalog could not load. The default place is still available."});
+}else{
+  document.body.classList.add("playing");$("loading").hidden=false;
+  const mode=params.get("mode")||"auto";
+  const threaded=mode!=="single"&&self.crossOriginIsolated===true;
+  let failed=false,started=false,watch;
+  const status=$("status"),detail=$("detail");
+  const set=(title,desc="")=>{status.textContent=title;detail.textContent=desc};
+  function fail(message){
+    if(failed||started)return;failed=true;clearInterval(watch);$("spinner").hidden=true;
+    set("Failed to start",String(message));$("retry").hidden=false;$("safe").hidden=!threaded;
+  }
+  $("retry").onclick=()=>location.reload();
+  $("safe").onclick=()=>{params.set("mode","single");location.replace("./?"+params)};
+  function safeReload(){params.set("mode","single");location.replace("./?"+params)}
+  const timeout=(promise,ms,message)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms)})]).finally(()=>clearTimeout(timer))};
+  const controlFlow=e=>String(e).includes("Using exceptions for control flow");
+  window.addEventListener("unhandledrejection",e=>{if(!controlFlow(e.reason))fail(e.reason)});
+  window.addEventListener("error",e=>{if(!controlFlow(e.error||e.message))fail(e.error||e.message)});
+  if(!navigator.gpu){fail("This browser has no WebGPU support.");status.textContent="This browser has no WebGPU support."}
+  else{
+    try{
+      set("Checking graphics…","Requesting a WebGPU adapter.");
+      const adapter=await timeout(navigator.gpu.requestAdapter(),15000,"WebGPU adapter request timed out.");
+      if(!adapter)throw Error("No compatible WebGPU graphics adapter was found.");
+      set("Loading engine…",threaded?"Multithreaded WebAssembly":"Single-threaded WebAssembly");
+      let mod;
+      try{
+        mod=await import(threaded?"./mt/player.js":"./st/player.js");
+        await timeout(mod.default(),90000,"WebAssembly initialization timed out.");
+        if(threaded){
+          if(typeof mod.initThreadPool!=="function")throw Error("Thread pool unavailable.");
+          set("Starting workers…","Preparing parallel engine tasks.");
+          await timeout(mod.initThreadPool(Math.max(1,Math.min((navigator.hardwareConcurrency||2)-1,4))),20000,"Worker initialization timed out.");
+        }
+      }catch(e){
+        if(threaded&&mode==="auto"){safeReload();throw Error("Switching to single-threaded mode.");}
+        throw e;
+      }
+      root.dataset.threads=String(mod.threaded());
+      set("Loading place…",displayName(params.get("place")||defaultPlace));
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const begin=performance.now();
+      watch=setInterval(()=>{
+        if(root.dataset.engineError){fail(root.dataset.engineError);return}
+        if(root.dataset.rendered==="true"){
+          started=true;clearInterval(watch);$("loading").hidden=true;status.remove();$("gameHome").hidden=false;
+          const canvas=document.querySelector("canvas");if(canvas){canvas.tabIndex=0;canvas.focus({preventScroll:true})}
+          return;
+        }
+        if(performance.now()-begin>60000){fail("No rendered frame after 60 seconds. Try single-threaded mode or another place.");return;}
+      },200);
+      try{mod.run()}catch(e){if(!controlFlow(e))throw e}
+    }catch(e){console.error(e);fail(e)}
   }
 }
 </script>
